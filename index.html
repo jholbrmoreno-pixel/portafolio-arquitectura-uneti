@@ -1,77 +1,267 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio académico de Arquitectura del Computador de UNETI.">
   <title>Portafolio Digital - Arquitectura del Computador | UNETI</title>
   <style>
-    :root { --bg:#0f172a; --surface:#1e293b; --card:#fff; --text-main:#0f172a; --primary:#1d4ed8; --accent:#0ea5e9; --border:#cbd5e1; --radius:12px; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:#f1f5f9; color:var(--text-main); line-height:1.6; padding-bottom:40px; }
-    .hero-header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#0284c7 100%); color:#fff; padding:28px 20px 22px; border-bottom:4px solid #38bdf8; }
-    .hero-inner,.nav-bar,.container { max-width:1120px; margin-left:auto; margin-right:auto; }
-    .uni-badge { display:inline-block; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); padding:4px 12px; border-radius:999px; font-size:.8rem; letter-spacing:.5px; margin-bottom:10px; font-weight:600; }
-    .hero-header h1 { font-size:1.75rem; margin-bottom:6px; font-weight:700; }
-    .hero-header p { font-size:.95rem; color:#e2e8f0; max-width:840px; }
-    .meta-strip { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; font-size:.82rem; }
-    .meta-pill { background:rgba(15,23,42,.55); padding:5px 11px; border-radius:6px; border:1px solid rgba(255,255,255,.18); }
-    .nav-bar-wrap { background:#0f172a; position:sticky; top:0; z-index:100; box-shadow:0 4px 12px rgba(0,0,0,.18); padding:10px 16px; }
-    .nav-bar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-    .tab-btn { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-size:.86rem; font-weight:600; cursor:pointer; transition:all .2s ease; }
-    .tab-btn:hover { background:#334155; color:#fff; }
-    .tab-btn.active { background:#2563eb; color:#fff; border-color:#60a5fa; box-shadow:0 0 0 2px rgba(96,165,250,.35); }
-    .container { margin-top:22px; padding:0 16px; }
-    .section-panel { display:none; animation:fadeIn .25s ease; }
-    .section-panel.active { display:block; }
-    @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:22px; margin-bottom:20px; box-shadow:0 2px 6px rgba(15,23,42,.05); }
-    .card-header { border-bottom:2px solid #e2e8f0; padding-bottom:12px; margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
-    .card-header h2 { font-size:1.3rem; color:#0f172a; }
-    .tag-version { background:#dbeafe; color:#1e40af; font-weight:700; font-size:.8rem; padding:4px 10px; border-radius:6px; border:1px solid #93c5fd; }
-    h3 { font-size:1.08rem; color:#1e3a8a; margin:18px 0 8px; }
-    p { margin-bottom:10px; font-size:.95rem; }
-    ul,ol { margin:8px 0 14px 22px; font-size:.94rem; }
-    li { margin-bottom:6px; }
-    .table-wrap { overflow-x:auto; margin:12px 0 16px; }
-    table { width:100%; border-collapse:collapse; font-size:.88rem; background:#fff; }
-    th,td { border:1px solid #cbd5e1; padding:10px 12px; text-align:left; vertical-align:top; }
-    th { background:#1e293b; color:#fff; font-weight:600; }
-    tr:nth-child(even) td { background:#f8fafc; }
-    .media-slot { border:2px dashed #0284c7; background:#f0f9ff; border-radius:10px; padding:16px; margin:12px 0; text-align:center; }
-    .media-slot strong { display:block; color:#0369a1; margin-bottom:6px; font-size:.95rem; }
-    .media-slot img { max-width:100%; max-height:280px; border-radius:8px; margin-top:8px; border:1px solid #bae6fd; object-fit:cover; }
-    .thumb-img { width:90px; height:65px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1; display:block; }
-    .url-box { display:inline-block; background:#fff; border:1px solid #7dd3fc; color:#0369a1; padding:7px 14px; border-radius:6px; font-family:monospace; font-size:.86rem; margin-top:6px; word-break:break-all; text-decoration:none; }
-    .url-box:hover { background:#e0f2fe; }
-    .placeholder-highlight { background:#fef08a; color:#854d0e; padding:1px 6px; border-radius:4px; font-weight:700; font-family:monospace; font-size:.88rem; }
-    .alert { padding:12px 15px; border-radius:8px; margin:10px 0; font-size:.9rem; border-left:5px solid; }
-    .alert-danger { background:#fef2f2; border-color:#dc2626; color:#7f1d1d; }
-    .alert-warning { background:#fffbeb; border-color:#d97706; color:#78350f; }
-    .alert-caution { background:#eff6ff; border-color:#2563eb; color:#1e3a8a; }
-    .reflection-box { background:#f8fafc; border:1px solid #94a3b8; border-left:5px solid #0f172a; border-radius:8px; padding:16px; margin-top:18px; }
-    .reflection-box h4 { color:#0f172a; margin-bottom:8px; font-size:.98rem; text-transform:uppercase; letter-spacing:.3px; }
-    .profile-grid { display:grid; grid-template-columns:230px 1fr; gap:20px; align-items:start; }
-    @media (max-width:700px) { .profile-grid { grid-template-columns:1fr; } }
-    .uml-box { background:#0f172a; color:#e2e8f0; font-family:Consolas,Monaco,monospace; font-size:.83rem; padding:16px; border-radius:8px; overflow-x:auto; white-space:pre; line-height:1.45; margin:12px 0; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:12px 0; }
-    .footer-note { text-align:center; font-size:.82rem; color:#64748b; margin-top:26px; }
+    :root {
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --cyan: #0284c7;
+      --text: #0f172a;
+      --border: #cbd5e1;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f1f5f9;
+      color: var(--text);
+      font: 16px/1.6 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-bottom: 32px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy), #1e3a8a 60%, var(--cyan));
+      border-bottom: 4px solid #38bdf8;
+      color: #fff;
+      padding: 28px 20px 22px;
+    }
+    .hero-inner, .nav-inner, main { max-width: 1120px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: #ffffff24;
+      border: 1px solid #ffffff4d;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 6px; }
+    .hero p { color: #e2e8f0; max-width: 840px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .meta span { background: #0f172a8c; border: 1px solid #ffffff2e; border-radius: 6px; padding: 5px 11px; font-size: .82rem; }
+    nav { position: sticky; top: 0; z-index: 2; background: var(--navy); box-shadow: 0 4px 12px #0003; padding: 10px 16px; }
+    .nav-inner { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .tab {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #e2e8f0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .86rem;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 9px 14px;
+    }
+    .tab:hover { background: #334155; color: white; }
+    .tab.active { background: #2563eb; border-color: #60a5fa; color: white; }
+    main { padding: 22px 16px 0; }
+    .panel { display: none; }
+    .panel.active { display: block; animation: appear .2s ease-out; }
+    @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .card { background: white; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 2px 6px #0f172a0d; margin-bottom: 20px; padding: 22px; }
+    .card-header { align-items: center; border-bottom: 2px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; }
+    h2 { font-size: 1.3rem; }
+    h3 { color: #1e3a8a; font-size: 1.08rem; margin: 18px 0 8px; }
+    p { font-size: .95rem; margin-bottom: 10px; }
+    ul, ol { font-size: .94rem; margin: 8px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .version { background: #dbeafe; border: 1px solid #93c5fd; border-radius: 6px; color: #1e40af; font-size: .8rem; font-weight: 700; padding: 4px 10px; }
+    .table-wrap { margin: 12px 0 16px; overflow-x: auto; }
+    table { background: white; border-collapse: collapse; font-size: .88rem; width: 100%; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #1e293b; color: white; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .media { background: #f0f9ff; border: 2px dashed var(--cyan); border-radius: 10px; margin: 12px 0; padding: 16px; text-align: center; }
+    .media strong { color: #0369a1; display: block; margin-bottom: 6px; }
+    .media img { background: white; border: 1px solid #bae6fd; border-radius: 8px; margin-top: 8px; max-height: 300px; max-width: 100%; object-fit: contain; }
+    .media a { background: white; border: 1px solid #7dd3fc; border-radius: 6px; color: #0369a1; display: inline-block; font: .86rem monospace; margin-top: 8px; overflow-wrap: anywhere; padding: 8px 14px; }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .profile { display: grid; gap: 20px; grid-template-columns: 230px 1fr; }
+    .reflection { background: #f8fafc; border: 1px solid #94a3b8; border-left: 5px solid var(--navy); border-radius: 8px; margin-top: 18px; padding: 16px; }
+    .reflection h3 { color: var(--navy); margin-top: 0; text-transform: uppercase; }
+    .waiting { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; color: #334155; font-weight: 600; padding: 36px 20px; text-align: center; }
+    .uml { background: var(--navy); border-radius: 8px; color: #e2e8f0; font: .83rem/1.45 Consolas, Monaco, monospace; margin: 12px 0; overflow-x: auto; padding: 16px; white-space: pre; }
+    footer { color: #64748b; font-size: .82rem; margin-top: 26px; text-align: center; }
+    @media (max-width: 700px) {
+      .profile { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+      h1 { font-size: 1.45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
-<header class="hero-header"><div class="hero-inner"><span class="uni-badge">UNETI • INGENIERÍA EN INFORMÁTICA</span><h1>Portafolio Digital: Arquitectura del Computador</h1><p>Recopilación progresiva de prácticas de laboratorio y documentación técnica bajo estándares ISO 9001, ISO/IEC/IEEE 29148, UML 2.5.1, ISO/IEC/IEEE 26514, ISO/IEC 20000-1, ITIL 4, KCS v6 e ISO/IEC 27001.</p><div class="meta-strip"><span class="meta-pill"><strong>Código:</strong> PORT-ARQ-TI-2026</span><span class="meta-pill"><strong>Docente:</strong> Ing. Félix Sumoza</span><span class="meta-pill"><strong>Versión Vigente:</strong> v0.2.0 (Actualizable a v1.0.0)</span><span class="meta-pill"><strong>Autor:</strong> Moreno Paz, Jholber Enrique (V-27.491.213)</span></div></div></header>
-<nav class="nav-bar-wrap" aria-label="Navegación del Portafolio"><div class="nav-bar"><button class="tab-btn active" onclick="openTab('portada',this)">🏠 Portada y Versiones</button><button class="tab-btn" onclick="openTab('perfil',this)">👤 Perfil del Autor</button><button class="tab-btn" onclick="openTab('sd1',this)">📘 Sesión 1 (VAC-SD1)</button><button class="tab-btn" onclick="openTab('sd2',this)">⚙️ Sesión 2 (VAC-SD2)</button><button class="tab-btn" onclick="openTab('sd3',this)">🔧 Sesión 3 (VAC-SD3)</button><button class="tab-btn" onclick="openTab('sd4',this)">💻 Sesión 4 (VAC-SD4)</button><button class="tab-btn" onclick="openTab('sd5',this)">🛡️ Sesión 5 (VAC-SD5)</button></div></nav>
-<main class="container">
-<section id="portada" class="section-panel active"><div class="card"><div class="card-header"><h2>Portada Institucional y Control Documental (ISO 9001 Cláusula 7.5)</h2><span class="tag-version">Estado: Activo • v0.2.0</span></div><div class="media-slot"><strong>🖼️ Portada Alusiva a Arquitectura del Computador</strong><p style="font-size:.83rem">Guarda tu imagen en la carpeta del repositorio como <code>img/portada.jpg</code></p><img src="https://drive.usercontent.google.com/download?id=1ra1klSvBwVB8palTXLxyswfViT8sokdh&export=view&authuser=0" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80'" alt="Portada Arquitectura del Computador"></div><h3>Ficha de Identificación Académica</h3><div class="table-wrap"><table><tbody><tr><th>Institución</th><td>Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)</td><th>Programa</th><td>Ingeniería en Informática</td></tr><tr><th>Unidad Curricular</th><td>Arquitectura del Computador</td><th>Docente Revisor</th><td>Ing. Félix Sumoza</td></tr><tr><th>Autor</th><td>Moreno Paz, Jholber Enrique</td><th>Cédula de Identidad</th><td>V-27.491.213</td></tr><tr><th>URL de GitHub Pages</th><td colspan="3"><span class="placeholder-highlight">[https://jholbrmoreno-pixel.github.io/portafolio-arquitectura-uneti/]</span></td></tr></tbody></table></div><h3>Historial de Control de Versiones (ISO 9001:2015 - 7.5)</h3><div class="table-wrap"><table><thead><tr><th>Versión</th><th>Fecha (ISO 8601)</th><th>Sesión Asociada</th><th>Descripción de Cambios Realizados</th><th>Estándar Aplicado</th></tr></thead><tbody><tr><td><strong>v0.1.0</strong></td><td>2026-11-25</td><td>VAC-SD1 (15%)</td><td>Apertura del portafolio, portada, perfil del autor, comparativa clásica/cuántica, infografía, ensayo crítico, tablas de CPU/herramientas y Caso de Uso CU-001.</td><td>ISO 9001 + ISO/IEC/IEEE 29148</td></tr><tr><td><strong>v0.2.0</strong></td><td>2026-12-12</td><td>VAC-SD2 (15%)</td><td>Incorporación de prácticas de memorias, comparación de especificaciones, conexión de periféricos, Diagrama UML 2.5.1, Caso de Uso CU-002 y flujos de excepción.</td><td>ISO 29148 + UML 2.5.1</td></tr><tr><td><strong>v0.3.0</strong></td><td>[2027-01-19]</td><td>VAC-SD3 (20%)</td><td>Procedimiento Operativo Estándar SOP-001, alertas ESD, evidencia audiovisual de desarme/ensamblaje y prueba de encendido.</td><td>ISO/IEC/IEEE 26514</td></tr><tr><td><strong>v0.4.0</strong></td><td>[2027-02-02]</td><td>VAC-SD4 (10%)</td><td>Registro de tickets INC-001 y REQ-001, cálculo de Prioridad/MTTR/SLA y evidencias sanitizadas.</td><td>ISO/IEC 20000-1 + ITIL 4 + ISO 27001</td></tr><tr><td><strong>v1.0.0</strong></td><td>[2027-02-16]</td><td>VAC-SD5 (30%)</td><td>Manual preventivo SOP-002, Análisis de Problema PRB-001, Artículos KCS KB-001 / KB-002 (KEDB) y cierre maestro.</td><td>KCS v6 + ITIL 4 + ISO 26514</td></tr></tbody></table></div></div></section>
-<section id="perfil" class="section-panel"><div class="card"><div class="card-header"><h2>Perfil Profesional del Autor</h2><span class="tag-version">Identificación Verificada</span></div><div class="profile-grid"><div class="media-slot"><strong>📸 Fotografía Personal Profesional</strong><p style="font-size:.8rem">Guarda tu foto en <code>img/perfil.jpg</code> (sin avatares)</p><img src="img/perfil.jpg" onerror="this.src='https://via.placeholder.com/220x250.png?text=img/perfil.jpg'" alt="Fotografía de Jholber Enrique Moreno Paz"></div><div><h3>Datos del Participante</h3><p><strong>Nombre y Apellidos:</strong> Moreno Paz, Jholber Enrique</p><p><strong>Cédula de Identidad:</strong> V-27.491.213</p><p><strong>Carrera:</strong> Ingeniería en Informática — UNETI</p><p><strong>Ubicación:</strong> Maracaibo / San Francisco, Estado Zulia, Venezuela</p><p><strong>Repositorio GitHub:</strong> <span class="placeholder-highlight">[https://github.com/jholbrmoreno-pixel/portafolio-arquitectura-uneti]</span></p><h3>Reseña Profesional</h3><p>Estudiante de Ingeniería en Informática en la Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI), con experiencia práctica en atención al usuario, diagnóstico técnico, administración de sistemas en entornos Windows 10 y máquinas virtuales Linux (Debian), así como respaldo eléctrico y conectividad en redes locales.</p><p>Este portafolio documenta de forma progresiva y trazable cada práctica de laboratorio de Arquitectura del Computador bajo estándares internacionales de calidad, modelado de requisitos, procedimientos técnicos, soporte de servicios y seguridad de la información.</p></div></div></div></section>
-<section id="sd1" class="section-panel"><div class="card"><div class="card-header"><h2>Sesión 1 (VAC-SD1): Fundamentos de la Arquitectura del Computador</h2><span class="tag-version">Versión v0.1.0 • Fecha: 2026-11-25 • Peso: 15%</span></div><h3>1.1. Análisis Comparativo: Computación Clásica vs. Computación Cuántica</h3><div class="table-wrap"><table><thead><tr><th>Dimensión</th><th>Computadoras Actuales (Clásicas)</th><th>Computadores Cuánticos</th></tr></thead><tbody><tr><td><strong>Unidad de información y almacenamiento</strong></td><td>Bits binarios (0 o 1) almacenados en memoria RAM, SSD o HDD mediante estados eléctricos/magnéticos.</td><td>Qubits capaces de estar en |0⟩, |1⟩ o en superposición; estado cuántico frágil que no se almacena en discos convencionales.</td></tr><tr><td><strong>Arquitectura y funcionamiento</strong></td><td>Transistores y compuertas lógicas deterministas (AND, OR, NOT) en ejecución secuencial o paralela.</td><td>Compuertas cuánticas reversibles (Hadamard, Pauli-X, CNOT) basadas en superposición y entrelazamiento cuántico.</td></tr><tr><td><strong>Dispositivos y entorno</strong></td><td>Microprocesadores de silicio (x86/ARM) operando a temperatura ambiente con disipación convencional.</td><td>Qubits superconductores, iones atrapados o fotones; requieren criostatos cercanos al cero absoluto (mK) y blindaje.</td></tr><tr><td><strong>Programación</strong></td><td>Lenguajes de alto y bajo nivel (C, C++, Python, Java, Ensamblador).</td><td>Frameworks cuánticos (Qiskit, Cirq, PennyLane) para diseño de circuitos y simulación/ejecución híbrida.</td></tr><tr><td><strong>Modelos destacados</strong></td><td>Procesadores Intel Core, AMD Ryzen, Apple Silicon y supercomputadoras HPC.</td><td>IBM Quantum, Google Quantum AI (Sycamore / Willow), IonQ y sistemas D-Wave.</td></tr><tr><td><strong>Ventajas y desventajas</strong></td><td><strong>Ventaja:</strong> Alta madurez, precisión y versatilidad general.<br><strong>Desventaja:</strong> Limitaciones ante problemas combinatorios o de simulación molecular complejos.</td><td><strong>Ventaja:</strong> Aceleración exponencial/cuadrática en problemas específicos.<br><strong>Desventaja:</strong> Decoherencia, ruido, alta tasa de error y elevado costo operativo.</td></tr></tbody></table></div><h3>1.2. Infografía: Algoritmo Cuántico (Algoritmo de Shor)</h3><ul><li><strong>Propósito:</strong> Factorizar números enteros grandes en sus factores primos en tiempo polinómico.</li><li><strong>Funcionamiento:</strong> Reduce la factorización a la búsqueda del período de una función modular mediante superposición y la Transformada Cuántica de Fourier (QFT).</li><li><strong>Aplicación práctica:</strong> Seguridad informática y criptografía; demuestra la necesidad de migrar sistemas actuales (como RSA) hacia la criptografía post-cuántica.</li></ul><div class="media-slot"><strong>📊 Infografía del Algoritmo Cuántico</strong><p>Guarda tu infografía exportada de Canva como <code>img/infografia-shor.png</code> o coloca el enlace:</p><img src="img/infografia-shor.png" onerror="this.style.display='none'" alt="Infografía Algoritmo de Shor"><br><a class="url-box" href="#" target="_blank" rel="noopener">[PEGAR AQUÍ URL DE CANVA SI LA PUBLICAS EN LÍNEA]</a></div><h3>1.3. Ensayo Crítico: Futuro de la Ingeniería en Informática</h3><p><strong>Título:</strong> <em>Más allá del silicio tradicional: el nuevo horizonte de la arquitectura computacional</em></p><p>Durante décadas, el progreso de la informática se sostuvo sobre la miniaturización continua de los transistores dentro de arquitecturas clásicas. Sin embargo, los límites físicos del silicio, el consumo energético y la creciente demanda de procesamiento para inteligencia artificial están impulsando una transformación estructural en la arquitectura del computador. El ingeniero en informática contemporáneo ya no puede limitarse a programar sobre un esquema único y homogéneo; debe comprender ecosistemas híbridos donde interactúan CPUs multinúcleo, GPUs, aceleradores neuronales, arquitecturas abiertas como RISC-V y modelos emergentes como la computación cuántica.</p><p>Este escenario exige una postura crítica y fundamentada. Incrementar la capacidad de cálculo carece de sentido si se ignora la eficiencia energética, la sostenibilidad ambiental y la seguridad de la información. En el futuro cercano, el diseño de hardware y la ingeniería de software estarán cada vez más integrados: los algoritmos deberán concebirse aprovechando el paralelismo masivo, la jerarquía de memoria y la baja latencia desde su base. Para el profesional en formación, el verdadero reto radica en dominar los principios fundamentales —ciclo de instrucción, gestión de memoria, concurrencia y seguridad— para evaluar con criterio técnico qué arquitectura resuelve de forma óptima cada problema real.</p><h3>1.4. Identificación de la CPU (3 Equipos Evaluados)</h3><div class="table-wrap"><table><thead><tr><th>Equipo</th><th>Marca y Modelo</th><th>Generación</th><th>Zócalo</th><th>Características Técnicas</th><th>Recomendaciones</th></tr></thead><tbody><tr><td>Equipo 1 (PC Escritorio Base)</td><td>Intel Core i3 (3.ª Generación)</td><td>3.ª Generación</td><td>LGA 1155</td><td>8 GB RAM, HDD 256 GB, monitor LCD 18–19" (60 Hz), Windows 10 + VM Debian Linux.</td><td>Regulador de voltaje (500W Aplus), UPS en red/ONT, limpieza periódica de polvo y evitar saturar el HDD.</td></tr><tr><td>Equipo 2</td><td>[Completar Equipo 2]</td><td>[Completar]</td><td>[Completar]</td><td>[Núcleos, frecuencia, caché, RAM, disco]</td><td>Mantener flujo de aire libre y monitorear temperaturas.</td></tr><tr><td>Equipo 3</td><td>[Completar Equipo 3]</td><td>[Completar]</td><td>[Completar]</td><td>[Núcleos, frecuencia, caché, RAM, disco]</td><td>Evitar apagados forzados, proteger contra picos eléctricos y actualizar controladores.</td></tr></tbody></table></div><div class="grid-3"><div class="media-slot"><strong>📷 Foto con Equipo 1</strong><p><code>img/equipo-1.jpg</code></p><img src="img/equipo-1.jpg" alt="Jholber Moreno con Equipo 1"></div><div class="media-slot"><strong>📷 Foto con Equipo 2</strong><p><code>img/equipo-2.jpg</code></p><img src="img/equipo-2.jpg" alt="Jholber Moreno con Equipo 2"></div><div class="media-slot"><strong>📷 Foto con Equipo 3</strong><p><code>img/equipo-3.jpg</code></p><img src="img/equipo-3.jpg" alt="Jholber Moreno con Equipo 3"></div></div><h3>1.5. Herramientas de Arquitectura del Computador</h3><ul><li>Destornilladores de precisión y espátulas plásticas para desmontaje seguro.</li><li>Regulador de voltaje y respaldo UPS para estabilización eléctrica.</li><li>CPU-Z / HWiNFO / msinfo32 para auditoría de procesador, memoria y sensores.</li><li>Hipervisor de máquinas virtuales Debian y herramientas de diagnóstico de disco.</li></ul><h3>1.6. Caso de Uso Técnico CU-001 (ISO/IEC/IEEE 29148)</h3><div class="table-wrap"><table><tbody><tr><th>Identificador</th><td><strong>CU-001:</strong> Auditar especificaciones de hardware y arquitectura del computador</td></tr><tr><th>Actor primario</th><td>Jholber Enrique Moreno Paz — Estudiante / Técnico de Soporte de TI</td></tr><tr><th>Actores secundarios</th><td>Windows 10, Firmware BIOS/UEFI, CPU-Z / msinfo32</td></tr><tr><th>Precondiciones</th><td>El equipo enciende y permite acceso al sistema operativo o BIOS/UEFI.</td></tr><tr><th>Flujo principal</th><td>1. Iniciar el equipo y abrir diagnóstico de hardware.<br>2. Consultar procesador, RAM y almacenamiento.<br>3. Registrar modelo, generación, zócalo y características.<br>4. Documentar hallazgos y recomendaciones.</td></tr><tr><th>Postcondiciones</th><td>Línea base técnica registrada con datos verificados y sanitizados.</td></tr></tbody></table></div><div class="reflection-box"><h4>Reflexión de Aprendizaje Individual [VAC-SD1]</h4><p><strong>Estudiante:</strong> Moreno Paz, Jholber Enrique | <strong>C.I.:</strong> V-27.491.213 | <strong>Fecha:</strong> 2026-11-25</p><p><strong>Competencia técnica consolidada:</strong> Identificar arquitecturas de procesadores, diferenciar computación clásica y cuántica y estructurar CU-001 bajo ISO 29148.</p><p><strong>Obstáculo y resolución:</strong> Verifiqué datos técnicos mediante herramientas de sistema y especificaciones de hardware.</p><p><strong>Aplicación profesional:</strong> Inventarios precisos evitan incompatibilidades y mejoran la trazabilidad.</p></div></div></section>
-<section id="sd2" class="section-panel"><div class="card"><div class="card-header"><h2>Sesión 2 (VAC-SD2): Funcionamiento del Computador</h2><span class="tag-version">Versión v0.2.0 • Fecha: 2026-12-12 • Peso: 15%</span></div><h3>2.1. Práctica: Identificación de Memoria (Microvideo ≤ 2 min)</h3><p>Desmontaje seguro identificando memoria RAM de 8 GB, HDD de 256 GB, memoria caché y ROM/BIOS-UEFI junto con sus funciones.</p><div class="media-slot"><strong>🎥 Microvideo: Identificación de Memorias</strong><a class="url-box" href="#" target="_blank" rel="noopener">[PEGAR AQUÍ URL DEL MICROVIDEO]</a></div><h3>2.2. Comparación de Especificaciones de Computadores</h3><div class="table-wrap"><table><thead><tr><th>Equipo</th><th>CPU</th><th>RAM</th><th>Almacenamiento</th><th>Análisis</th></tr></thead><tbody><tr><td>Equipo 1 (PC Escritorio)</td><td>Intel Core i3 (3.ª Generación)</td><td>8 GB</td><td>256 GB HDD</td><td rowspan="3">Adecuado para oficina, soporte y máquinas virtuales ligeras; el HDD representa un cuello de botella frente a SSD o arquitecturas recientes.</td></tr><tr><td>Equipo 2 [Modelo]</td><td>[CPU, núcleos, GHz]</td><td>[Capacidad y tipo]</td><td>[HDD / SSD y GB]</td></tr><tr><td>Equipo 3 [Modelo]</td><td>[CPU, núcleos, GHz]</td><td>[Capacidad y tipo]</td><td>[HDD / SSD y GB]</td></tr></tbody></table></div><h3>2.3. Conexión de Dispositivos de Entrada y Salida</h3><ul><li><strong>Entrada:</strong> Teclado y mouse USB Tipo A.</li><li><strong>Salida:</strong> Monitor LCD 18–19" (60 Hz) y audífonos/cornetas.</li></ul><div class="media-slot"><strong>🎥 Microvideo: Conexión de Dispositivos E/S</strong><a class="url-box" href="#" target="_blank" rel="noopener">[PEGAR AQUÍ URL DEL MICROVIDEO]</a></div><h3>2.4. Diagrama de Casos de Uso (UML 2.5.1)</h3><div class="uml-box">Técnico → CU-002: Ejecutar arranque POST y ciclo E/S
-  &lt;&lt;include&gt;&gt; Verificar CPU y RAM
-  &lt;&lt;extend&gt;&gt; Gestionar fallo RAM / periférico
-Sistema: BIOS/UEFI y controladores E/S</div><h3>2.5. Especificación CU-002 y Flujos de Excepción</h3><div class="table-wrap"><table><tbody><tr><th>Identificador</th><td><strong>CU-002:</strong> Verificar POST y comunicación de periféricos E/S</td></tr><tr><th>Actores</th><td>Estudiante, BIOS/UEFI, CPU, RAM y controladores E/S</td></tr><tr><th>Precondiciones</th><td>Computador conectado a regulador, RAM instalada y periféricos conectados.</td></tr><tr><th>Flujo principal</th><td>1. Encender computador.<br>2. BIOS/UEFI ejecuta POST.<br>3. CPU carga sistema operativo.<br>4. Inicializar dispositivos y validar funcionamiento.</td></tr><tr><th>Excepción: fallo de RAM</th><td>Detener arranque; apagar y desconectar; aplicar ESD; reasentar RAM y repetir verificación.</td></tr><tr><th>Excepción: fallo E/S</th><td>Verificar cable/puerto, probar otro puerto y revisar controlador.</td></tr><tr><th>Postcondiciones</th><td>Arranque estable o falla diagnosticada registrada.</td></tr></tbody></table></div><div class="reflection-box"><h4>Reflexión de Aprendizaje Individual [VAC-SD2]</h4><p><strong>Estudiante:</strong> Moreno Paz, Jholber Enrique | <strong>C.I.:</strong> V-27.491.213 | <strong>Fecha:</strong> 2026-12-12</p><p>Comprender la interacción CPU, memoria y buses E/S durante el arranque; estructurar un guion cronometrado para los microvideos; aplicar el diagnóstico POST para aislar fallas antes de reemplazar componentes.</p></div></div></section>
-<section id="sd3" class="section-panel"><div class="card"><div class="card-header"><h2>Sesión 3 (VAC-SD3): Ensamblaje del Computador</h2><span class="tag-version">Versión v0.3.0 • Fecha: [2027-01-19] • Peso: 20%</span></div><h3>3.1. Alertas Normalizadas de Seguridad (ISO/IEC/IEEE 26514)</h3><div class="alert alert-danger"><strong>PELIGRO (Descarga eléctrica):</strong> Desconecte completamente la alimentación antes de abrir el gabinete. Nunca manipule la fuente abierta.</div><div class="alert alert-warning"><strong>ADVERTENCIA (Daño mecánico):</strong> Alinee muescas y conectores; no fuerce el procesador en el zócalo.</div><div class="alert alert-caution"><strong>PRECAUCIÓN (ESD):</strong> Use pulsera antiestática o descargue estática tocando metal sin pintar antes de manipular componentes.</div><h3>3.2. Procedimiento Operativo Estándar SOP-001</h3><div class="table-wrap"><table><thead><tr><th>Paso</th><th>Acción</th><th>Resultado esperado</th></tr></thead><tbody><tr><td>1</td><td>Apague el sistema, desconecte corriente y periféricos.</td><td>Equipo desenergizado.</td></tr><tr><td>2</td><td>Coloque el gabinete en superficie aislante, descargue ESD y retire tapa.</td><td>Acceso despejado a componentes.</td></tr><tr><td>3</td><td>Desconecte cables y desmonte RAM, almacenamiento y disipador.</td><td>Componentes sin daños.</td></tr><tr><td>4</td><td>Limpie polvo, renueve pasta térmica si aplica y reinstale componentes.</td><td>Componentes firmes y asegurados.</td></tr><tr><td>5</td><td>Reconecte cables ATX, CPU, HDD y panel frontal; cierre gabinete.</td><td>Cableado seguro sin obstruir ventiladores.</td></tr><tr><td>6</td><td>Conecte periféricos y alimentación; encienda.</td><td>POST correcto e inicio sin errores.</td></tr></tbody></table></div><h3>3.3. Evidencia Audiovisual</h3><div class="media-slot"><strong>🎬 Video de Ensamblaje (estudiante visible + encendido)</strong><a class="url-box" href="#" target="_blank" rel="noopener">[PEGAR AQUÍ URL DEL VIDEO VAC-SD3]</a></div><div class="reflection-box"><h4>Reflexión individual [VAC-SD3]</h4><p>Aplicar SOP-001 y seguridad eléctrica/ESD. <strong>Obstáculo:</strong> [Describe una dificultad real y cómo la resolviste].</p></div></div></section>
-<section id="sd4" class="section-panel"><div class="card"><div class="card-header"><h2>Sesión 4 (VAC-SD4): Hablemos de Software y Soporte Técnico</h2><span class="tag-version">Versión v0.4.0 • Fecha: [2027-02-02] • Peso: 10%</span></div><h3>4.1. Gestión de Tickets bajo ISO/IEC 20000-1 e ITIL 4</h3><div class="table-wrap"><table><thead><tr><th>Campo</th><th>INC-001 (Incidente)</th><th>REQ-001 (Requerimiento)</th></tr></thead><tbody><tr><td>Descripción</td><td>Degradación de rendimiento y fallo de controlador/servicio tras actualización.</td><td>Aprovisionamiento de VM Debian y herramientas de diagnóstico Windows 10.</td></tr><tr><td>Impacto × Urgencia</td><td>Medio × Alta</td><td>Bajo × Baja</td></tr><tr><td>Prioridad</td><td>P2 Alta (respuesta 30 min / resolución 8 h)</td><td>P4 Baja (respuesta 8 h / resolución 72 h)</td></tr><tr><td>MTTR</td><td>45 minutos</td><td>40 minutos</td></tr><tr><td>SLA</td><td>Cumplido (45 min &lt; 8 h)</td><td>Cumplido (40 min &lt; 72 h)</td></tr><tr><td>Resolución</td><td>Diagnosticar, revertir/reinstalar controlador, reiniciar y validar estabilidad.</td><td>Verificar recursos, configurar entorno y comprobar ejecución.</td></tr></tbody></table></div><h3>4.2. Evidencias Sanitizadas (ISO/IEC 27001)</h3><div class="media-slot"><strong>🔒 Capturas sanitizadas (sin datos de terceros, IPs, correos ni licencias)</strong><img src="img/captura-sd4.png" alt="Evidencia sanitizada"></div><div class="reflection-box"><h4>Reflexión individual [VAC-SD4]</h4><p>Diferenciar incidentes y requerimientos, calcular prioridad/MTTR/SLA y sanitizar evidencias. <strong>Obstáculo:</strong> [Indica cómo identificaste el conflicto y qué datos censuraste].</p></div></div></section>
-<section id="sd5" class="section-panel"><div class="card"><div class="card-header"><h2>Sesión 5 (VAC-SD5): Preservando Nuestro Computador (Cierre v1.0.0)</h2><span class="tag-version">Versión Final v1.0.0 • Fecha: [2027-02-16] • Peso: 30%</span></div><h3>5.1. Manual de Mantenimiento Preventivo SOP-002</h3><p><strong>Periodicidad:</strong> Cada 6 meses en hogar/oficina y cada 3 meses en ambientes con polvo, calor o fluctuaciones.</p><p><strong>Herramientas:</strong> Destornilladores, aire comprimido, brocha antiestática, alcohol isopropílico, microfibra, pasta térmica y regulador/UPS.</p><div class="table-wrap"><table><thead><tr><th>Paso</th><th>Instrucción</th><th>Resultado</th></tr></thead><tbody><tr><td>1</td><td>Desconecte el equipo y aplique descarga ESD.</td><td>Equipo desenergizado y protegido.</td></tr><tr><td>2</td><td>Limpie disipadores, ventiladores y ranuras; sujete aspas al usar aire.</td><td>Refrigeración limpia.</td></tr><tr><td>3</td><td>Limpie contactos RAM y reemplace pasta térmica reseca.</td><td>Transferencia térmica y contactos óptimos.</td></tr><tr><td>4</td><td>Ensamble, encienda y verifique temporales, SMART y temperaturas.</td><td>Temperaturas estables y sistema optimizado.</td></tr></tbody></table></div><h3>5.2. Análisis de Problema PRB-001 (ITIL 4)</h3><div class="table-wrap"><table><tbody><tr><th>Problema</th><td>Degradación de rendimiento por polvo, desgaste térmico y almacenamiento mecánico.</td></tr><tr><th>Causa raíz</th><td>Polvo en disipadores, degradación térmica y limitaciones aleatorias de lectura/escritura del HDD.</td></tr><tr><th>Solución estructural</th><td>SOP-002 periódico, regulador/UPS, optimización de inicio y migración a SSD cuando sea viable.</td></tr></tbody></table></div><h3>5.3. Artículos KCS v6 y Error Conocido (KEDB)</h3><div class="table-wrap"><table><thead><tr><th>Artículo</th><th>Síntoma</th><th>Entorno</th><th>Causa</th><th>Resolución</th></tr></thead><tbody><tr><td><strong>KB-001 (KEDB)</strong></td><td>Ventiladores encienden, no hay imagen y hay pitidos continuos.</td><td>PC Intel Core i3 3.ª gen.</td><td>Falso contacto o polvo en RAM.</td><td>Desenergizar, retirar RAM, limpiar contactos con alcohol isopropílico y reasentar.</td></tr><tr><td><strong>KB-002</strong></td><td>Inicio y apertura de aplicaciones/VM muy lentos.</td><td>Windows 10 con HDD de 256 GB.</td><td>Latencia del HDD y procesos al inicio.</td><td>Depurar inicio, revisar salud del disco y optimizar recursos.</td></tr></tbody></table></div><h3>5.4. Índice Maestro Consolidado (v1.0.0)</h3><ul><li>Evaluación-1 (10%): cuestionario teórico.</li><li>VAC-SD1 (15%): fundamentos, comparativa, infografía, ensayo, CPUs, herramientas y CU-001.</li><li>VAC-SD2 (15%): memorias, especificaciones, E/S, UML y CU-002.</li><li>VAC-SD3 (20%): SOP-001, alertas ESD y evidencia audiovisual.</li><li>VAC-SD4 (10%): tickets ITIL, SLA/MTTR y evidencias sanitizadas.</li><li>VAC-SD5 (30%): SOP-002, PRB-001 y artículos KCS.</li></ul><div class="reflection-box"><h4>Reflexión individual [VAC-SD5 - Cierre Integrador]</h4><p>Integrar mantenimiento preventivo, gestión de problemas y documentación KCS. <strong>Obstáculo:</strong> [Explica cómo articulaste las sesiones y mantuviste trazabilidad].</p></div></div></section>
-</main><footer class="footer-note">Portafolio Digital de Arquitectura del Computador • UNETI • Control Documental ISO 9001:2015</footer>
-<script>function openTab(tabId,btnElement){document.querySelectorAll('.section-panel').forEach(panel=>panel.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(btn=>btn.classList.remove('active'));document.getElementById(tabId).classList.add('active');btnElement.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}</script>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge">UNETI • INGENIERÍA EN INFORMÁTICA</span>
+      <h1>Portafolio Digital: Arquitectura del Computador</h1>
+      <p>Recopilación progresiva de prácticas de laboratorio y documentación técnica bajo estándares ISO 9001, ISO/IEC/IEEE 29148 y UML 2.5.1.</p>
+      <div class="meta">
+        <span><strong>Código:</strong> PORT-ARQ-TI-2026</span>
+        <span><strong>Docente:</strong> Ing. Félix Sumoza</span>
+        <span><strong>Versión vigente:</strong> v0.2.0</span>
+        <span><strong>Autor:</strong> Moreno Paz, Jholber Enrique (V-27.491.213)</span>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="Navegación del portafolio">
+    <div class="nav-inner">
+      <button class="tab active" type="button" aria-controls="portada" aria-selected="true" onclick="openTab('portada', this)">🏠 Portada y Versiones</button>
+      <button class="tab" type="button" aria-controls="perfil" aria-selected="false" onclick="openTab('perfil', this)">👤 Perfil del Autor</button>
+      <button class="tab" type="button" aria-controls="sd1" aria-selected="false" onclick="openTab('sd1', this)">📘 Sesión 1 (VAC-SD1)</button>
+      <button class="tab" type="button" aria-controls="sd2" aria-selected="false" onclick="openTab('sd2', this)">⚙️ Sesión 2 (VAC-SD2)</button>
+      <button class="tab" type="button" aria-controls="sd3" aria-selected="false" onclick="openTab('sd3', this)">🔧 Sesión 3 (VAC-SD3)</button>
+      <button class="tab" type="button" aria-controls="sd4" aria-selected="false" onclick="openTab('sd4', this)">💻 Sesión 4 (VAC-SD4)</button>
+      <button class="tab" type="button" aria-controls="sd5" aria-selected="false" onclick="openTab('sd5', this)">🛡️ Sesión 5 (VAC-SD5)</button>
+    </div>
+  </nav>
+  <main>
+    <section id="portada" class="panel active">
+      <article class="card">
+        <div class="card-header"><h2>Portada Institucional y Control Documental (ISO 9001 Cláusula 7.5)</h2><span class="version">Estado: Activo • v0.2.0</span></div>
+        <div class="media"><strong>🖼️ Portada Alusiva a Arquitectura del Computador</strong><p>Guarda la imagen como <code>img/portada.png</code> en el repositorio.</p><img src="img/portada.png" alt="Portada Arquitectura del Computador"></div>
+        <h3>Ficha de Identificación Académica</h3>
+        <div class="table-wrap"><table><tbody>
+          <tr><th>Institución</th><td>Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)</td><th>Programa</th><td>Ingeniería en Informática</td></tr>
+          <tr><th>Unidad Curricular</th><td>Arquitectura del Computador</td><th>Docente Revisor</th><td>Ing. Félix Sumoza</td></tr>
+          <tr><th>Autor</th><td>Moreno Paz, Jholber Enrique</td><th>Cédula de Identidad</th><td>V-27.491.213</td></tr>
+        </tbody></table></div>
+        <h3>Historial de Control de Versiones</h3>
+        <div class="table-wrap"><table><thead><tr><th>Versión</th><th>Fecha</th><th>Sesión</th><th>Cambios</th><th>Estándar</th></tr></thead><tbody>
+          <tr><td><strong>v0.1.0</strong></td><td>2026-11-25</td><td>VAC-SD1 (15%)</td><td>Portada, perfil, comparativa clásica/cuántica, infografía, ensayo, tablas de CPU y herramientas, CU-001.</td><td>ISO 9001 + ISO/IEC/IEEE 29148</td></tr>
+          <tr><td><strong>v0.2.0</strong></td><td>2026-12-12</td><td>VAC-SD2 (15%)</td><td>Prácticas de memorias y periféricos, comparación de especificaciones, diagrama UML, CU-002 y flujos de excepción.</td><td>ISO 29148 + UML 2.5.1</td></tr>
+          <tr><td><strong>v0.3.0</strong></td><td>En espera de asignación</td><td>VAC-SD3</td><td>En espera de asignación</td><td>En espera de asignación</td></tr>
+          <tr><td><strong>v0.4.0</strong></td><td>En espera de asignación</td><td>VAC-SD4</td><td>En espera de asignación</td><td>En espera de asignación</td></tr>
+          <tr><td><strong>v1.0.0</strong></td><td>En espera de asignación</td><td>VAC-SD5</td><td>En espera de asignación</td><td>En espera de asignación</td></tr>
+        </tbody></table></div>
+      </article>
+    </section>
+    <section id="perfil" class="panel">
+      <article class="card">
+        <div class="card-header"><h2>Perfil Profesional del Autor</h2><span class="version">Identificación Verificada</span></div>
+        <div class="profile">
+          <div class="media"><strong>📸 Fotografía Personal Profesional</strong><img src="https://drive.usercontent.google.com/download?id=1ZC17D_mx-5GFDNxGnB-OvMj4_IKuCOZd&amp;export=view&amp;authuser=0" alt="Fotografía de Jholber Enrique Moreno Paz"></div>
+          <div><h3>Datos del Participante</h3><p><strong>Nombre y Apellidos:</strong> Moreno Paz, Jholber Enrique</p><p><strong>Cédula:</strong> V-27.491.213</p><p><strong>Carrera:</strong> Ingeniería en Informática — UNETI</p><p><strong>Ubicación:</strong> Maracaibo / San Francisco, Estado Zulia, Venezuela</p><h3>Reseña Profesional</h3><p>Estudiante de Ingeniería en Informática en la UNETI, con experiencia práctica en atención al usuario, diagnóstico técnico, administración de sistemas Windows 10 y máquinas virtuales Linux (Debian), respaldo eléctrico y conectividad en redes locales.</p><p>Este portafolio documenta progresivamente prácticas de Arquitectura del Computador bajo estándares de calidad, modelado de requisitos, procedimientos técnicos y reflexión crítica.</p></div>
+        </div>
+      </article>
+    </section>
+    <section id="sd1" class="panel">
+      <article class="card">
+        <div class="card-header"><h2>Sesión 1 (VAC-SD1): Fundamentos de la Arquitectura del Computador</h2><span class="version">v0.1.0 • 2026-11-25 • Peso: 15%</span></div>
+        <h3>1.1. Computación Clásica vs. Cuántica</h3>
+        <div class="table-wrap"><table><thead><tr><th>Dimensión</th><th>Computación clásica</th><th>Computación cuántica</th></tr></thead><tbody>
+          <tr><td>Información</td><td>Bits binarios (0 o 1) almacenados en RAM, SSD o HDD.</td><td>Qubits en |0⟩, |1⟩ o superposición; estado frágil no almacenable en discos convencionales.</td></tr>
+          <tr><td>Funcionamiento</td><td>Transistores y compuertas lógicas deterministas (AND, OR, NOT).</td><td>Compuertas reversibles (Hadamard, Pauli-X, CNOT), superposición y entrelazamiento.</td></tr>
+          <tr><td>Entorno</td><td>Microprocesadores de silicio x86/ARM con disipación convencional.</td><td>Qubits superconductores, iones atrapados o fotones; algunos requieren criostatos y blindaje.</td></tr>
+          <tr><td>Programación</td><td>C, C++, Python, Java y ensamblador.</td><td>Frameworks como Qiskit, Cirq y PennyLane.</td></tr>
+          <tr><td>Ventajas y límites</td><td>Madurez, precisión y versatilidad; límites ante problemas combinatorios complejos.</td><td>Aceleración en problemas específicos; decoherencia, ruido, errores y alto costo operativo.</td></tr>
+        </tbody></table></div>
+        <h3>1.2. Algoritmo de Shor</h3>
+        <ul><li><strong>Propósito:</strong> factorizar enteros grandes en tiempo polinómico.</li><li><strong>Funcionamiento:</strong> reduce la factorización a la búsqueda del período de una función modular mediante superposición y la Transformada Cuántica de Fourier.</li><li><strong>Aplicación:</strong> evidencia la necesidad de migrar sistemas como RSA hacia criptografía post-cuántica.</li></ul>
+        <div class="media"><strong>📊 Infografía del Algoritmo Cuántico</strong><p>Guarda la infografía como <code>img/infografia-cuantica.png</code>.</p><img src="img/infografia-cuantica.png" alt="Infografía del algoritmo cuántico de Shor"></div>
+        <h3>1.3. Ensayo: Jerarquía de memoria y rendimiento</h3>
+        <p>En el Intel Core i3-3240 a 3.40 GHz, la caché L1 es de 128 KB, L2 de 512 KB y L3 de 3 MB. Cada nivel posterior ofrece más capacidad a cambio de mayor latencia. El equipo soporta hasta 16 GB de RAM (hasta 32 GB según la plataforma) y tiene instalados 8 GB DDR3 a 1600 MHz. El HDD de 256 GB conserva información de forma persistente, pero es más lento que la RAM y la caché.</p>
+        <p>Cuando se agota la RAM, el sistema operativo mueve páginas inactivas al archivo de paginación de Windows o al espacio SWAP de Linux. La memoria virtual ofrece a los procesos una abstracción de espacio de memoria, pero no sustituye la RAM: bajar en la jerarquía aumenta la capacidad y reduce el costo por bit, a cambio de más latencia y menos ancho de banda. La paginación excesiva o <em>thrashing</em> puede degradar severamente el rendimiento.</p>
+        <p>Por ello, la Ingeniería en Informática debe considerar la eficiencia en el uso de memoria y la jerarquía de almacenamiento: la saturación de RAM provoca transferencias al disco, esperas y congelamientos, ya que el HDD es órdenes de magnitud más lento.</p>
+        <h3>1.4. Identificación de CPU (3 equipos)</h3>
+        <div class="table-wrap"><table><thead><tr><th>Equipo</th><th>Modelo y CPU</th><th>Características</th><th>Recomendaciones</th></tr></thead><tbody>
+          <tr><td>Equipo 1</td><td>Dell OptiPlex 7010; Intel Core i3-3240, 3.40 GHz, 3.ª gen.</td><td>8 GB RAM, HDD 256 GB, Windows 10.</td><td>Mantener ventilación, retirar polvo periódicamente, usar regulador y evitar cargas pesadas simultáneas.</td></tr>
+          <tr><td>Equipo 2</td><td>HP-500B MT; Intel Pentium Dual-Core E5800, 3.20 GHz.</td><td>3 GB RAM, HDD 76 GB, Windows 7.</td><td>Usar para tareas ligeras, mantener el sistema liviano y protegerlo de fluctuaciones eléctricas.</td></tr>
+          <tr><td>Equipo 3</td><td>HP EliteDesk 800 G2 SFF; Intel Core i5-6500, 3.20 GHz.</td><td>8 GB RAM, HDD 500 GB, MiniOSPro 10.</td><td>Aprovechar para multitarea intermedia, mantener rejillas limpias y realizar mantenimiento preventivo.</td></tr>
+        </tbody></table></div>
+        <div class="grid">
+          <div class="media"><strong>📷 Equipo 1 (Dell OptiPlex 7010)</strong><p>Pendiente por colocar.</p></div>
+          <div class="media"><strong>📷 Equipo 2 (HP-500B MT)</strong><img src="https://drive.usercontent.google.com/download?id=1fMU6Vvd5eSmYAzx-qbaecPldPHAZSR4O&amp;export=view&amp;authuser=0" alt="Equipo 2 HP-500B MT"></div>
+          <div class="media"><strong>📷 Equipo 3 (HP EliteDesk 800 G2 SFF)</strong><img src="https://drive.usercontent.google.com/download?id=140gp4zyY3cVHawZbOn0YD6hXAAJZuHMP&amp;export=view&amp;authuser=0" alt="Equipo 3 HP EliteDesk 800 G2 SFF"></div>
+        </div>
+        <h3>1.5. Herramientas de Arquitectura del Computador</h3>
+        <div class="table-wrap"><table><thead><tr><th>Categoría</th><th>Herramienta</th><th>Aplicación</th></tr></thead><tbody>
+          <tr><td>Hardware</td><td>Destornilladores de precisión y espátulas plásticas</td><td>Apertura segura de gabinetes y desmontaje sin dañar componentes.</td></tr>
+          <tr><td>Hardware</td><td>Regulador de voltaje y respaldo energético</td><td>Estabilizar la energía y proteger componentes.</td></tr>
+          <tr><td>Software</td><td>Administrador de Tareas, CPU-Z, <code>lscpu</code>, <code>free -h</code></td><td>Inspeccionar CPU, caché, RAM, almacenamiento y uso de recursos.</td></tr>
+        </tbody></table></div>
+        <h3>1.6. Caso de Uso CU-001</h3>
+        <div class="table-wrap"><table><tbody>
+          <tr><th>Identificador</th><td><strong>CU-001:</strong> Auditar especificaciones de hardware y arquitectura del computador.</td></tr>
+          <tr><th>Actor primario</th><td>Moreno Paz, Jholber Enrique — Estudiante / Técnico de Soporte de TI.</td></tr>
+          <tr><th>Actores secundarios</th><td>Sistema Operativo, BIOS/UEFI y herramientas de diagnóstico.</td></tr>
+          <tr><th>Precondiciones</th><td>El equipo enciende y permite acceder al sistema operativo o a la interfaz del sistema.</td></tr>
+          <tr><th>Flujo principal</th><td>1. Iniciar el equipo y abrir herramientas de diagnóstico.<br>2. Consultar CPU, caché, RAM y almacenamiento.<br>3. Registrar marca, modelo y capacidades.<br>4. Documentar hallazgos y recomendaciones.</td></tr>
+          <tr><th>Postcondiciones</th><td>Línea base técnica de los equipos evaluados registrada con datos verificados.</td></tr>
+        </tbody></table></div>
+        <div class="reflection"><h3>Reflexión individual [VAC-SD1]</h3><p><strong>Estudiante:</strong> Moreno Paz, Jholber Enrique | <strong>C.I.:</strong> V-27.491.213 | <strong>Fecha:</strong> 2026-11-25</p><p><strong>Competencia:</strong> Analizar la jerarquía de memoria, el efecto de paginación/SWAP, la computación clásica y cuántica, y modelar CU-001.</p><p><strong>Obstáculo y resolución:</strong> Contrasté capacidades máximas y configuraciones instaladas mediante revisión técnica de especificaciones y comportamiento real.</p><p><strong>Aplicación profesional:</strong> Evaluar memoria y almacenamiento ayuda a prevenir cuellos de botella y documentar requisitos técnicos.</p></div>
+      </article>
+    </section>
+    <section id="sd2" class="panel">
+      <article class="card">
+        <div class="card-header"><h2>Sesión 2 (VAC-SD2): Funcionamiento del Computador</h2><span class="version">v0.2.0 • 2026-12-12 • Peso: 15%</span></div>
+        <h3>2.1. Identificación de Memoria (Microvideo ≤ 2 min)</h3><p>Desmontaje y revisión en video de los componentes de memoria y su función en el computador.</p>
+        <div class="media"><strong>🎥 Microvideo: Identificación de Memoria</strong><a href="https://www.youtube.com/shorts/W0rng2Yam3c" target="_blank" rel="noopener noreferrer">Ver microvideo en YouTube</a></div>
+        <h3>2.2. Comparación de Especificaciones</h3>
+        <div class="table-wrap"><table><thead><tr><th>Equipo</th><th>Modelo</th><th>CPU</th><th>RAM</th><th>Almacenamiento</th><th>Sistema Operativo</th></tr></thead><tbody>
+          <tr><td>Equipo 1</td><td>Dell OptiPlex 7010</td><td>Intel Core i3-3240 (3.40 GHz, 3.ª gen.)</td><td>8 GB</td><td>HDD 256 GB</td><td>Windows 10</td></tr>
+          <tr><td>Equipo 2</td><td>HP-500B MT</td><td>Intel Pentium Dual-Core E5800 (3.20 GHz)</td><td>3 GB</td><td>HDD 76 GB</td><td>Windows 7</td></tr>
+          <tr><td>Equipo 3</td><td>HP EliteDesk 800 G2 SFF</td><td>Intel Core i5-6500 (3.20 GHz)</td><td>8 GB</td><td>HDD 500 GB</td><td>MiniOSPro 10</td></tr>
+        </tbody></table></div>
+        <p>El HP EliteDesk, con procesador de generación más reciente y HDD de 500 GB, ofrece mayor capacidad. El OptiPlex brinda equilibrio para tareas cotidianas; el HP-500B, limitado a 3 GB de RAM y 76 GB de disco, es apropiado para cargas ligeras. Los HDD condicionan los tiempos de acceso en los tres equipos.</p>
+        <h3>2.3. Conexión de Dispositivos de Entrada y Salida</h3><p>Conexión y explicación de periféricos, cables y conectores para establecer comunicación con el computador.</p>
+        <div class="media"><strong>🎥 Microvideo: Conexión de Dispositivos de Entrada y Salida</strong><a href="https://www.youtube.com/shorts/6pQsBc8fxu4" target="_blank" rel="noopener noreferrer">Ver microvideo en YouTube</a></div>
+        <h3>2.4. Diagrama de Casos de Uso (UML 2.5.1)</h3>
+        <div class="uml">+-------------------------------------------------------------------------+
+|              SISTEMA: FUNCIONAMIENTO INTERNO DEL COMPUTADOR             |
+|                                                                         |
+|   [Jholber Moreno - Técnico]                                            |
+|          |                                                              |
+|          +-----> ( CU-002: Ejecutar Arranque POST y Ciclo E/S )         |
+|                         |                  |                            |
+|            &lt;&lt;include&gt;&gt;  |                  |  &lt;&lt;extend&gt;&gt;                |
+|                         v                  v                            |
+|        ( Verificar CPU y RAM )   ( Gestionar Fallo RAM / Periférico )   |
+|                         |                  |                            |
+|                         +--------+---------+                            |
+|                                  |                                      |
+|                         [Firmware BIOS/UEFI]                            |
+|                         [Controladores E/S]                             |
++-------------------------------------------------------------------------+</div>
+        <h3>2.5. Especificación Formal CU-002 y Flujos de Excepción</h3>
+        <div class="table-wrap"><table><tbody>
+          <tr><th>Identificador</th><td><strong>CU-002:</strong> Verificar secuencia POST y comunicación de periféricos E/S.</td></tr>
+          <tr><th>Actores</th><td><strong>Primario:</strong> Moreno Paz, Jholber Enrique. <strong>Secundarios:</strong> BIOS/UEFI, CPU, RAM y controladores E/S.</td></tr>
+          <tr><th>Precondiciones</th><td>Computador conectado a fuente regulada, memoria instalada y dispositivos E/S conectados.</td></tr>
+          <tr><th>Flujo principal</th><td>1. Encender el computador.<br>2. BIOS/UEFI ejecuta POST y verifica CPU, memoria y buses.<br>3. La CPU carga el gestor de arranque y el sistema operativo.<br>4. El sistema inicializa los dispositivos E/S.</td></tr>
+          <tr><th>Excepción 1: Fallo de RAM</th><td>Si POST detecta ausencia o error (sin video o códigos sonoros), se detiene el arranque. Apagar, desconectar la energía, aplicar medidas ESD, reasentar o limpiar contactos y repetir la verificación.</td></tr>
+          <tr><th>Excepción 2: Fallo E/S</th><td>Verificar cable y puerto, probar un puerto alternativo y revisar el controlador en el sistema operativo.</td></tr>
+          <tr><th>Postcondiciones</th><td>El computador arranca con periféricos operativos o queda registrada la falla diagnosticada.</td></tr>
+        </tbody></table></div>
+        <div class="reflection"><h3>Reflexión individual [VAC-SD2]</h3><p><strong>Estudiante:</strong> Moreno Paz, Jholber Enrique | <strong>C.I.:</strong> V-27.491.213 | <strong>Fecha:</strong> 2026-12-12</p><p><strong>Competencia:</strong> Identificar memorias y periféricos, comparar equipos y formalizar CU-002 con flujos de excepción.</p><p><strong>Obstáculo y resolución:</strong> Organicé los puntos clave y verifiqué cada conexión para explicar las prácticas en microvideos breves.</p><p><strong>Aplicación profesional:</strong> Comprender arranque y periféricos facilita diagnosticar fallas y recomendar equipos adecuados.</p></div>
+      </article>
+    </section>
+    <section id="sd3" class="panel"><article class="card"><div class="card-header"><h2>Sesión 3 (VAC-SD3)</h2><span class="version">En espera de asignación</span></div><div class="waiting">En espera de asignación</div></article></section>
+    <section id="sd4" class="panel"><article class="card"><div class="card-header"><h2>Sesión 4 (VAC-SD4)</h2><span class="version">En espera de asignación</span></div><div class="waiting">En espera de asignación</div></article></section>
+    <section id="sd5" class="panel"><article class="card"><div class="card-header"><h2>Sesión 5 (VAC-SD5)</h2><span class="version">En espera de asignación</span></div><div class="waiting">En espera de asignación</div></article></section>
+  </main>
+  <footer>Portafolio Digital de Arquitectura del Computador • UNETI • Control Documental ISO 9001:2015</footer>
+  <script>
+    function openTab(tabId, button) {
+      document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.remove("active");
+        tab.setAttribute("aria-selected", "false");
+      });
+      const panel = document.getElementById(tabId);
+      if (!panel) return;
+      panel.classList.add("active");
+      button.classList.add("active");
+      button.setAttribute("aria-selected", "true");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
 </body>
 </html>
